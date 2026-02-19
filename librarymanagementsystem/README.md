@@ -6,7 +6,7 @@ A comprehensive, enterprise-grade Library Management System built with **Java**,
 
 The Library Management System helps librarians efficiently manage books, patrons, and lending processes across multiple library branches. It features a modern microservice-ready architecture with comprehensive business logic and data persistence using Spring Data JPA.
 
-### Key Features
+### Key Features 
 
 - **📚 Book Management**: Add, remove, update, and search books in the library inventory
 - **👥 Patron Management**: Register patrons, track membership status, and maintain borrowing history
