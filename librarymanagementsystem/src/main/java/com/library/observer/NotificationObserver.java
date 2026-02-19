@@ -1,14 +1,12 @@
 package com.library.observer;
 
 import com.library.model.Reservation;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 /**
  * Concrete Observer implementation for notifying patrons.
  * Demonstrates the Observer design pattern.
  */
-@Slf4j
 @Component
 public class NotificationObserver implements ReservationObserver {
     
@@ -58,7 +56,7 @@ public class NotificationObserver implements ReservationObserver {
      * In a real system, this would integrate with an email service.
      */
     private void sendNotification(String email, String message) {
-        log.info("Sending notification to: {} - Message: {}", email, message);
+        System.out.println("Sending notification to: " + email + " - Message: " + message);
         // In production, integrate with email service like SendGrid, AWS SES, etc.
     }
 }

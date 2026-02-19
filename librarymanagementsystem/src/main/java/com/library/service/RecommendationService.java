@@ -7,7 +7,6 @@ import com.library.strategy.RecommendationStrategy;
 import com.library.strategy.GenreBasedRecommendationStrategy;
 import com.library.util.RecommendationAlgorithm;
 import com.library.exception.PatronNotFoundException;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.*;
@@ -18,7 +17,6 @@ import java.util.stream.Collectors;
  * Implements the Strategy pattern for different recommendation algorithms.
  * Demonstrates appropriate use of data structures and efficient algorithms.
  */
-@Slf4j
 @Service
 @Transactional
 public class RecommendationService {
@@ -35,7 +33,6 @@ public class RecommendationService {
      * Generate recommendations for a patron using specified strategy.
      */
     public List<BookRecommendation> getRecommendations(Long patronId, RecommendationStrategy strategy) {
-        log.info("Generating recommendations for patron {} using strategy {}", patronId, strategy.getClass().getSimpleName());
         
         Patron patron = patronRepository.findById(patronId)
             .orElseThrow(() -> PatronNotFoundException.withId(patronId));
@@ -55,7 +52,6 @@ public class RecommendationService {
      * Generate recommendations based on patron's preferred genres.
      */
     public List<BookRecommendation> getGenreBasedRecommendations(Long patronId) {
-        log.info("Getting genre-based recommendations for patron {}", patronId);
         
         return getRecommendations(patronId, new GenreBasedRecommendationStrategy());
     }
@@ -64,7 +60,6 @@ public class RecommendationService {
      * Generate recommendations based on borrowing history.
      */
     public List<BookRecommendation> getHistoryBasedRecommendations(Long patronId) {
-        log.info("Getting history-based recommendations for patron {}", patronId);
         
         Patron patron = patronRepository.findById(patronId)
             .orElseThrow(() -> PatronNotFoundException.withId(patronId));
@@ -77,7 +72,7 @@ public class RecommendationService {
                 Collectors.summingInt(genre -> 1)
             ));
         
-        List<Book> availableBooks = bookRepository.getAvailableCopies();
+        List<Book> availableBooks = bookRepository.findByAvailableCopiesGreaterThan(0);
         
         return availableBooks.stream()
             .map(book -> {
@@ -112,7 +107,6 @@ public class RecommendationService {
      * Find similar books based on a given book.
      */
     public List<BookRecommendation> findSimilarBooks(Long bookId, int limit) {
-        log.debug("Finding similar books for book {}", bookId);
         
         Book book = bookRepository.findById(bookId)
             .orElseThrow(() -> new IllegalArgumentException("Book not found: " + bookId));
@@ -131,7 +125,6 @@ public class RecommendationService {
      * Get top recommended books across all patrons.
      */
     public List<BookRecommendation> getTopRecommendedBooks(int limit) {
-        log.debug("Getting top {} recommended books", limit);
         
         List<Book> availableBooks = bookRepository.findAll();
         

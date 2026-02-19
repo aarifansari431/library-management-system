@@ -7,7 +7,6 @@ import com.library.repository.PatronRepository;
 import com.library.observer.ReservationSubject;
 import com.library.exception.BookNotFoundException;
 import com.library.exception.PatronNotFoundException;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
@@ -19,7 +18,6 @@ import java.util.List;
  * Handles book reservations and implements the Observer pattern for notifications.
  * Implements the Reservation System feature with notification support.
  */
-@Slf4j
 @Service
 @Transactional
 public class ReservationService {
@@ -45,7 +43,6 @@ public class ReservationService {
      * Create a reservation for a book.
      */
     public Reservation reserveBook(Long patronId, Long bookId) {
-        log.info("Creating reservation for patron {} and book {}", patronId, bookId);
         
         Patron patron = patronRepository.findById(patronId)
             .orElseThrow(() -> PatronNotFoundException.withId(patronId));
@@ -71,7 +68,6 @@ public class ReservationService {
      * Get all reservations for a patron.
      */
     public List<Reservation> getPatronReservations(Long patronId) {
-        log.debug("Getting reservations for patron {}", patronId);
         return reservationRepository.findByPatronId(patronId);
     }
     
@@ -79,7 +75,6 @@ public class ReservationService {
      * Get all reservations for a book.
      */
     public List<Reservation> getBookReservations(Long bookId) {
-        log.debug("Getting reservations for book {}", bookId);
         return reservationRepository.findByBookId(bookId);
     }
     
@@ -87,7 +82,6 @@ public class ReservationService {
      * Get active reservations for a patron.
      */
     public List<Reservation> getActiveReservations(Long patronId) {
-        log.debug("Getting active reservations for patron {}", patronId);
         return reservationRepository.findActiveReservationsByPatronId(patronId);
     }
     
@@ -95,7 +89,6 @@ public class ReservationService {
      * Cancel a reservation.
      */
     public void cancelReservation(Long reservationId) {
-        log.info("Cancelling reservation {}", reservationId);
         
         Reservation reservation = reservationRepository.findById(reservationId)
             .orElseThrow(() -> new IllegalArgumentException("Reservation not found: " + reservationId));
@@ -114,7 +107,6 @@ public class ReservationService {
      * Mark a reservation as ready for pickup when book becomes available.
      */
     public void markReservationReady(Long reservationId) {
-        log.info("Marking reservation {} as ready for pickup", reservationId);
         
         Reservation reservation = reservationRepository.findById(reservationId)
             .orElseThrow(() -> new IllegalArgumentException("Reservation not found: " + reservationId));
@@ -131,7 +123,6 @@ public class ReservationService {
      * Mark a reservation as picked up.
      */
     public void markReservationPickedUp(Long reservationId) {
-        log.info("Marking reservation {} as picked up", reservationId);
         
         Reservation reservation = reservationRepository.findById(reservationId)
             .orElseThrow(() -> new IllegalArgumentException("Reservation not found: " + reservationId));
@@ -144,7 +135,6 @@ public class ReservationService {
      * Process reservations when a book is returned.
      */
     public Reservation processNextReservation(Long bookId) {
-        log.info("Processing next reservation for book {}", bookId);
         
         return reservationRepository.findFirstByBookIdAndStatusOrderByQueuePositionAsc(
             bookId, ReservationStatus.PENDING)

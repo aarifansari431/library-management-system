@@ -1,14 +1,12 @@
 package com.library.util;
 
 import com.library.model.BookRecommendation;
-import lombok.extern.slf4j.Slf4j;
 import java.util.*;
 
 /**
  * Utility class containing recommendation algorithms.
  * Uses appropriate data structures for efficient recommendation generation.
  */
-@Slf4j
 public class RecommendationAlgorithm {
     
     /**
@@ -42,11 +40,9 @@ public class RecommendationAlgorithm {
     public static List<BookRecommendation> findSimilarBooks(BookRecommendation baseBook, 
                                                             List<BookRecommendation> allBooks,
                                                             int limit) {
-        log.debug("Finding similar books for: {}", baseBook.getTitle());
-        
         return allBooks.stream()
             .filter(book -> book.getGenre().equals(baseBook.getGenre()))
-            .filter(book -> !book.getId().equals(baseBook.getId()))
+            .filter(book -> !book.getBookId().equals(baseBook.getBookId()))
             .sorted((b1, b2) -> Double.compare(b2.getMatchScore(), b1.getMatchScore()))
             .limit(limit)
             .toList();

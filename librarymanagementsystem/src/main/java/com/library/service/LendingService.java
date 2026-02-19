@@ -7,7 +7,6 @@ import com.library.repository.PatronRepository;
 import com.library.exception.BookNotFoundException;
 import com.library.exception.BookNotAvailableException;
 import com.library.exception.PatronNotFoundException;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
@@ -19,7 +18,6 @@ import java.util.List;
  * Handles book checkout and return functionality.
  * Implements SOLID principles and business logic encapsulation.
  */
-@Slf4j
 @Service
 @Transactional
 public class LendingService {
@@ -42,7 +40,6 @@ public class LendingService {
      * Checkout a book for a patron.
      */
     public BorrowingRecord checkoutBook(Long patronId, Long bookId) {
-        log.info("Checking out book {} for patron {}", bookId, patronId);
         
         Patron patron = patronRepository.findById(patronId)
             .orElseThrow(() -> PatronNotFoundException.withId(patronId));
@@ -51,7 +48,6 @@ public class LendingService {
             .orElseThrow(() -> BookNotFoundException.withId(bookId));
         
         if (!book.borrowCopy()) {
-            log.warn("Book {} is not available for borrowing", bookId);
             throw new BookNotAvailableException("Book is not available for borrowing");
         }
         
@@ -74,7 +70,6 @@ public class LendingService {
      * Return a book.
      */
     public BorrowingRecord returnBook(Long recordId) {
-        log.info("Returning borrowing record {}", recordId);
         
         BorrowingRecord record = borrowingRecordRepository.findById(recordId)
             .orElseThrow(() -> new IllegalArgumentException("Borrowing record not found: " + recordId));
@@ -90,7 +85,6 @@ public class LendingService {
      * Get all borrowing records for a patron.
      */
     public List<BorrowingRecord> getPatronBorrowingHistory(Long patronId) {
-        log.debug("Getting borrowing history for patron {}", patronId);
         return borrowingRecordRepository.findByPatronId(patronId);
     }
     
@@ -98,7 +92,6 @@ public class LendingService {
      * Get active borrowing records for a patron.
      */
     public List<BorrowingRecord> getActiveLoans(Long patronId) {
-        log.debug("Getting active loans for patron {}", patronId);
         return borrowingRecordRepository.findActiveBorrowingsByPatronId(patronId);
     }
     
@@ -106,7 +99,6 @@ public class LendingService {
      * Get overdue borrowing records.
      */
     public List<BorrowingRecord> getOverdueRecords() {
-        log.debug("Getting overdue records");
         
         List<BorrowingRecord> records = borrowingRecordRepository.findOverdueRecords();
         
@@ -124,7 +116,6 @@ public class LendingService {
      * Get borrowing records for a specific book.
      */
     public List<BorrowingRecord> getBookBorrowingHistory(Long bookId) {
-        log.debug("Getting borrowing history for book {}", bookId);
         return borrowingRecordRepository.findByBookId(bookId);
     }
     
@@ -132,7 +123,6 @@ public class LendingService {
      * Renew a loan by extending the due date.
      */
     public BorrowingRecord renewLoan(Long recordId) {
-        log.info("Renewing loan for borrowing record {}", recordId);
         
         BorrowingRecord record = borrowingRecordRepository.findById(recordId)
             .orElseThrow(() -> new IllegalArgumentException("Borrowing record not found: " + recordId));

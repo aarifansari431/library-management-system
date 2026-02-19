@@ -3,7 +3,6 @@ package com.library.service;
 import com.library.model.LibraryBranch;
 import com.library.repository.LibraryBranchRepository;
 import com.library.exception.LibraryBranchNotFoundException;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
@@ -12,7 +11,6 @@ import java.util.List;
  * Service class for Library Branch Management operations.
  * Supports the Multi-branch Support feature.
  */
-@Slf4j
 @Service
 @Transactional
 public class BranchService {
@@ -28,7 +26,6 @@ public class BranchService {
      */
     public LibraryBranch createBranch(String branchName, String address, String phone, 
                                      String email, String city, String state, String zipCode) {
-        log.info("Creating new library branch: {}", branchName);
         
         LibraryBranch branch = LibraryBranch.builder()
             .branchName(branchName)
@@ -47,7 +44,6 @@ public class BranchService {
      * Get branch by ID.
      */
     public LibraryBranch getBranchById(Long branchId) {
-        log.debug("Getting branch with id: {}", branchId);
         return branchRepository.findById(branchId)
             .orElseThrow(() -> LibraryBranchNotFoundException.withId(branchId));
     }
@@ -56,7 +52,6 @@ public class BranchService {
      * Get branch by name.
      */
     public LibraryBranch getBranchByName(String branchName) {
-        log.debug("Getting branch with name: {}", branchName);
         return branchRepository.findByBranchName(branchName)
             .orElseThrow(() -> new LibraryBranchNotFoundException("Branch not found with name: " + branchName));
     }
@@ -65,7 +60,6 @@ public class BranchService {
      * Get all branches.
      */
     public List<LibraryBranch> getAllBranches() {
-        log.debug("Getting all library branches");
         return branchRepository.findAll();
     }
     
@@ -73,7 +67,6 @@ public class BranchService {
      * Get branches by city.
      */
     public List<LibraryBranch> getBranchesByCity(String city) {
-        log.debug("Getting branches in city: {}", city);
         return branchRepository.findByCity(city);
     }
     
@@ -81,7 +74,6 @@ public class BranchService {
      * Get branches by state.
      */
     public List<LibraryBranch> getBranchesByState(String state) {
-        log.debug("Getting branches in state: {}", state);
         return branchRepository.findByState(state);
     }
     
@@ -90,7 +82,6 @@ public class BranchService {
      */
     public LibraryBranch updateBranch(Long branchId, String address, String phone, 
                                      String email, String city, String state, String zipCode) {
-        log.info("Updating branch with id: {}", branchId);
         
         LibraryBranch branch = getBranchById(branchId);
         
@@ -108,7 +99,6 @@ public class BranchService {
      * Delete a branch.
      */
     public void deleteBranch(Long branchId) {
-        log.info("Deleting branch with id: {}", branchId);
         branchRepository.deleteById(branchId);
     }
 }

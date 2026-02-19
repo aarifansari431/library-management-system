@@ -25,6 +25,7 @@
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <lombok.version>1.18.32</lombok.version>
     </properties>
 
     <dependencies>
@@ -55,12 +56,12 @@
             <scope>runtime</scope>
         </dependency>
 
-        <!-- Lombok for reducing boilerplate -->
-        <dependency>
+        <!-- Lombok for reducing boilerplate - REMOVED, now using manual impl -->
+        <!-- dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
-            <optional>true</optional>
-        </dependency>
+            <scope>provided</scope>
+        </dependency -->
 
         <!-- Logging: SLF4J and Logback -->
         <dependency>
