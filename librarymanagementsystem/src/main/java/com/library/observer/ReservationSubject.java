@@ -3,13 +3,11 @@ package com.library.observer;
 import com.library.model.Reservation;
 import java.util.ArrayList;
 import java.util.List;
-import org.springframework.stereotype.Component;
 
 /**
  * Observable subject that manages and notifies observers about reservation events.
  * Implements the Subject part of the Observer pattern.
  */
-@Component
 public class ReservationSubject {
     
     private final List<ReservationObserver> observers = new ArrayList<>();
